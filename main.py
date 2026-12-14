@@ -34,7 +34,31 @@ if count == 0:
     )
     con.commit()
 
-print("=== Все записи ===")
+def add_costume(name, category, value):
+    exists = con.execute(
+        "SELECT id FROM costumes WHERE name = ?", (name,)
+    ).fetchone()
+    if not exists:
+        con.execute(
+            "INSERT INTO costumes (name, category, value) VALUES (?, ?, ?)",
+            (name, category, value)
+        )
+        con.commit()
+
+add_costume("Костюм Пирата", "Приключения", 50)
+add_costume("Костюм Эльфа", "Сказка", 44)
+
+con.execute(
+    "UPDATE costumes SET value = ? WHERE name = ?",
+    (45, "Костюм Золушки")
+)
+con.execute(
+    "DELETE FROM costumes WHERE name = ?",
+    ("Мантия звездочёта",)
+)
+con.commit()
+
+print("=== Все записи после добавления, обновления и удаления ===")
 for row in con.execute("SELECT id, name, category, value FROM costumes"):
     print(row)
 

@@ -34,5 +34,20 @@ if count == 0:
     )
     con.commit()
 
-print("Таблица успешно создана и заполнена!")
+print("=== Все записи ===")
+for row in con.execute("SELECT id, name, category, value FROM costumes"):
+    print(row)
+
+print("\n=== Костюмы из темы «Сказка» ===")
+for row in con.execute("SELECT id, name, category, value FROM costumes WHERE category = 'Сказка'"):
+    print(row)
+
+print("\n=== Костюмы с размером больше 46 ===")
+for row in con.execute("SELECT id, name, category, value FROM costumes WHERE value > 46"):
+    print(row)
+
+print("\n=== Сортировка по размеру (от большего к меньшему) ===")
+for row in con.execute("SELECT id, name, category, value FROM costumes ORDER BY value DESC"):
+    print(row)
+
 con.close()
